@@ -14,7 +14,7 @@ services:
 coverShape: tall
 thumbnail: /images/projects/ironman/thumbnail.webp
 header:
-  background: '#c8102e'
+  background: '#b11e30'
   textColor: '#ffffff'
 blocks:
 - discriminant: pair

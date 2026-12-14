@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
  *    "Next ‹project›" and the arrow takes you there.
  */
 
-const spring = { type: "spring", stiffness: 420, damping: 36, mass: 0.8 } as const;
+const spring = { type: "spring", stiffness: 520, damping: 40, mass: 0.7 } as const;
 
 function IconButton({ src, label, onClick, href }: { src: string; label: string; onClick?: () => void; href?: string }) {
   const img = (
@@ -40,6 +40,29 @@ function IconButton({ src, label, onClick, href }: { src: string; label: string;
   );
 }
 
+function MorphArrow({ turned }: { turned: boolean }) {
+  return (
+    <motion.span
+      className="relative block size-[36px] md:size-[44px]"
+      whileHover={{ scale: 1.08 }}
+      whileTap={{ scale: 0.9 }}
+      transition={{ type: "spring", stiffness: 400, damping: 18 }}
+    >
+      <img src="/brand/case-circle.svg" alt="" width={44} height={44} className="absolute inset-0 size-full" />
+      <motion.img
+        src="/brand/case-arrow.svg"
+        alt=""
+        width={44}
+        height={44}
+        className="absolute inset-0 size-full"
+        initial={false}
+        animate={{ rotate: turned ? 90 : 0 }}
+        transition={{ type: "spring", stiffness: 520, damping: 30 }}
+      />
+    </motion.span>
+  );
+}
+
 export function CaseNav({
   title,
   backHref,
@@ -49,7 +72,7 @@ export function CaseNav({
   title: string;
   backHref: string;
   next?: { slug: string; title: string } | null;
-  /** id of the element that marks the end of the story (next projects). */
+  /** id of the element that marks the end of the story. */
   endId?: string;
 }) {
   const reduce = useReducedMotion();
@@ -62,7 +85,7 @@ export function CaseNav({
     const el = document.getElementById(endId);
     if (!el) return;
     const io = new IntersectionObserver(([e]) => setAtEnd(e.isIntersecting || e.boundingClientRect.top < 0), {
-      rootMargin: "0px 0px -35% 0px",
+      rootMargin: "0px 0px -10% 0px",
     });
     io.observe(el);
     return () => io.disconnect();
@@ -104,7 +127,7 @@ export function CaseNav({
               initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: -14, filter: "blur(4px)" }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="text-black/[0.48]">Next </span>
               {next!.title}
@@ -117,34 +140,29 @@ export function CaseNav({
               initial={{ opacity: 0, y: -14, filter: "blur(4px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: 14, filter: "blur(4px)" }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
               {title}
             </motion.span>
           )}
         </AnimatePresence>
 
-        <motion.span layout="position" className="relative z-[1]">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={showNext ? "go" : "up"}
-              className="block"
-              initial={{ opacity: 0, rotate: showNext ? -90 : 90, scale: 0.6 }}
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.6 }}
-              transition={{ type: "spring", stiffness: 380, damping: 22 }}
+        {/* One button that morphs: the up arrow turns to point right and becomes the link onward. */}
+        <motion.span layout="position" className="relative z-[1] shrink-0">
+          {showNext ? (
+            <Link href={`/work/${next!.slug}`} aria-label={`Next project: ${next!.title}`} className="block rounded-full">
+              <MorphArrow turned />
+            </Link>
+          ) : (
+            <button
+              type="button"
+              aria-label="Back to top"
+              onClick={() => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })}
+              className="block rounded-full"
             >
-              {showNext ? (
-                <IconButton src="/brand/case-next.svg" label={`Next project: ${next!.title}`} href={`/work/${next!.slug}`} />
-              ) : (
-                <IconButton
-                  src="/brand/case-up.svg"
-                  label="Back to top"
-                  onClick={() => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })}
-                />
-              )}
-            </motion.span>
-          </AnimatePresence>
+              <MorphArrow turned={false} />
+            </button>
+          )}
         </motion.span>
       </motion.div>
     </motion.nav>

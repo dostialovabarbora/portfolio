@@ -2,7 +2,7 @@ title: MLS
 published: true
 category: digital-mark
 order: 30
-year: '2024'
+year: '2025'
 headline: MLS, a mobile app that guided fans through the regular season and the World
   Cup.
 headlineLead: MLS
@@ -15,7 +15,7 @@ services:
 coverShape: square
 thumbnail: /images/projects/mls/thumbnail.webp
 header:
-  background: '#111441'
+  background: '#273456'
   textColor: '#ffffff'
 blocks:
 - discriminant: pair

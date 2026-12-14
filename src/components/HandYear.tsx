@@ -1,8 +1,10 @@
 /**
- * Hand-drawn "© 2026"-style year (Figma 1693:53908). The ©, 2, 0 and 6 are
- * Barb's own strokes from Figma; the other digits are drawn to match them so
- * any year can be written. Strokes use currentColor.
+ * Hand-drawn "© year". Years Barb drew in Figma (2023, 2025, 2026) use her
+ * exact strokes; any other year is assembled from her ©, 2, 0, 6 plus digits
+ * drawn to match. Strokes use currentColor.
  */
+import { DRAWN_YEARS } from "./drawnYears";
+
 type Glyph = { d: string[]; x0: number; w: number };
 
 const C = [
@@ -60,6 +62,29 @@ const START = 54; // where the first digit begins, after the ©
 const GAP = 3.6;
 
 export function HandYear({ year, className, style }: { year: string; className?: string; style?: React.CSSProperties }) {
+  // Prefer Barb's own drawing of this exact year from Figma.
+  const drawn = DRAWN_YEARS[year.trim()];
+  if (drawn) {
+    const [, , w, h] = drawn.viewBox.split(" ").map(Number);
+    return (
+      <svg
+        viewBox={drawn.viewBox}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={drawn.strokeWidth}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className}
+        style={{ aspectRatio: `${w} / ${h}`, ...style }}
+        role="img"
+        aria-label={`© ${year}`}
+      >
+        {drawn.d.map((d, i) => (
+          <path key={i} d={d} />
+        ))}
+      </svg>
+    );
+  }
   const digits = [...year].filter((ch) => GLYPHS[ch]);
   let cursor = START;
   const placed = digits.map((ch) => {

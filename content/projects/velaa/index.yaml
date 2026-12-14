@@ -17,7 +17,7 @@ services:
 coverShape: tall
 thumbnail: /images/projects/velaa/thumbnail.png
 header:
-  background: '#d8ab43'
+  background: '#b79257'
   textColor: '#ffffff'
 blocks:
 - discriminant: pair

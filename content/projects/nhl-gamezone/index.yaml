@@ -15,7 +15,7 @@ services:
 coverShape: wide
 thumbnail: /images/projects/nhl-gamezone/thumbnail.webp
 header:
-  background: '#121111'
+  background: '#122955'
   textColor: '#ffffff'
 blocks:
 - discriminant: pair

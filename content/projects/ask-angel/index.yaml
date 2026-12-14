@@ -15,9 +15,8 @@ services:
 coverShape: wide
 thumbnail: /images/projects/ask-angel/thumbnail.webp
 header:
-  background: '#ffd5a6'
-  backgroundTo: '#f2ab5b'
-  textColor: '#000000'
+  background: '#c86f34'
+  textColor: '#ffffff'
   image: /images/projects/ask-angel/header/image.webp
 blocks:
 - discriminant: pair
