@@ -93,6 +93,12 @@ body {
   text-align: justify;
   hyphens: auto;
 }
+/* Single centred paragraph in a case study (Figma 1693:52343: 32px @ 1728) */
+.mono-copy--lead {
+  font-size: clamp(18px, 1.852vw, 32px);
+  text-align: center;
+  hyphens: manual;
+}
 
 /* Uppercase label style (nav, hero labels) */
 .label {

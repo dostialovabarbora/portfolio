@@ -3,6 +3,8 @@ published: true
 category: digital-mark
 order: 50
 year: '2026'
+headline: Velaa Private Island, a new website for the Maldives’ best-kept secret.
+headlineLead: Velaa Private Island
 tagline: 'Full website rebuild for Velaa Private Island, one of the Maldives'' most
   exclusive resorts. Velaa is a world of its own.
 
@@ -18,27 +20,20 @@ header:
   background: '#d8ab43'
   textColor: '#ffffff'
 blocks:
-- discriminant: text
-  value:
-    columns:
-    - I knew creativity was part of me long before I had the words for it. Design,
-      art, and curiosity always felt natural — less like a skill I picked up, more
-      like a lens through which I see the world. For over 11 years, I’ve been turning
-      ambitious ideas into brands, shaping digital products with purpose, and helping
-      visions become something tangible, usable, and alive.
-    - Now, when I’m not feeding my endurance sports addiction, I work as a freelance
-      multidisciplinary designer and as a Senior Product Designer at STRV. I’ve led
-      design phases for clients including Arnold Schwarzenegger, MLS, IRONMAN, NHL,
-      and 25+ others. I’m drawn to strong ideas, sharp execution, AND work that has
-      enough personality to leave a mark.
 - discriminant: pair
   value:
     left:
-      image: /images/projects/velaa/blocks/1/value/left/image.webp
+      image: /images/projects/velaa/blocks/0/value/left/image.webp
       background: '#8e8a85'
     right:
-      image: /images/projects/velaa/blocks/1/value/right/image.webp
+      image: /images/projects/velaa/blocks/0/value/right/image.webp
       background: '#afa184'
+- discriminant: image
+  value:
+    image: /images/projects/velaa/blocks/1/value/image.webp
+    background: '#f8f6f5'
+    fit: cover
+    rounded: false
 - discriminant: image
   value:
     image: /images/projects/velaa/blocks/2/value/image.webp
@@ -75,9 +70,3 @@ blocks:
     right:
       image: /images/projects/velaa/blocks/6/value/right/image.webp
       background: '#aba7a2'
-- discriminant: image
-  value:
-    image: /images/projects/velaa/blocks/7/value/image.webp
-    background: '#f8f6f5'
-    fit: cover
-    rounded: false

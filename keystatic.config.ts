@@ -213,7 +213,16 @@ export default config({
         }),
         order: fields.integer({ label: "Order (lower = first)", defaultValue: 10 }),
         year: fields.text({ label: "Year", defaultValue: "2026" }),
-        tagline: fields.text({ label: "Header tagline", multiline: true }),
+        headline: fields.text({
+          label: "Header statement",
+          description: "Big centred sentence at the top of the case study, e.g. IRONMAN, the app for one of the world’s toughest endurance challenges.",
+          multiline: true,
+        }),
+        headlineLead: fields.text({
+          label: "Highlighted start of the statement",
+          description: "These first words show in full colour (usually the project name). Leave empty to use the title.",
+        }),
+        tagline: fields.text({ label: "Short description (search & sharing)", multiline: true }),
         client: fields.text({ label: "Client", description: "Shown in the lines view, e.g. National Hockey League" }),
         indexTitle: fields.text({
           label: "Short name on the homepage",
@@ -242,8 +251,8 @@ export default config({
               label: "Gradient end colour (optional)",
               description: "Leave empty for a flat colour",
             }),
-            textColor: colour("Text colour", "#ffffff"),
-            image: image("Image next to title (optional)", "projects"),
+            textColor: colour("Text colour (before scrolling)", "#ffffff"),
+            image: image("Image next to title (not used in the current layout)", "projects"),
           },
           { label: "Header" }
         ),

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Blocks } from "@/components/Blocks";
-import { CaseHeader } from "@/components/CaseHeader";
+import { CaseHero } from "@/components/CaseHero";
+import { CaseNav } from "@/components/CaseNav";
 import { CloseButton } from "@/components/CloseButton";
 import { OtherProjects } from "@/components/ProjectIndex";
 import { getIndexItems, getProjects, reader } from "@/lib/content";
@@ -14,7 +15,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const project = await reader.collections.projects.read(slug);
-  return { title: project?.title, description: project?.tagline };
+  return { title: project?.title, description: project?.headline || project?.tagline };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -29,21 +30,28 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const back = project.category === "digital-mark" ? "/" : `/${project.category}`;
 
   return (
-    <div className="min-h-screen bg-sand">
+    <div className="relative min-h-screen">
       <CloseButton href={back} />
-      <CaseHeader
+      <CaseHero
         title={project.title}
-        tagline={project.tagline}
+        headline={project.headline || undefined}
+        headlineLead={project.headlineLead || undefined}
         year={project.year}
         background={project.header.background}
         backgroundTo={project.header.backgroundTo || undefined}
         textColor={project.header.textColor}
-        image={project.header.image}
       />
-      <main>
+      <main className="relative z-[1]">
         <Blocks blocks={project.blocks} />
       </main>
-      <OtherProjects items={others} />
+      <div id="case-end" className="relative z-[1] bg-sand">
+        <OtherProjects items={others} />
+      </div>
+      <CaseNav
+        title={project.indexTitle || project.title}
+        backHref={back}
+        next={others[0] ? { slug: others[0].slug, title: others[0].title } : null}
+      />
     </div>
   );
 }

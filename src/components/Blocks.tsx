@@ -12,11 +12,11 @@ const HALF = "(max-width: 768px) 100vw, 48vw";
 function TextBlock({ columns }: { columns: readonly string[] }) {
   const two = columns.length > 1;
   return (
-    <section className="px-[var(--gutter-case)] py-[clamp(72px,13.1vw,227px)]">
-      <div className={two ? "mx-auto grid max-w-[1568px] gap-y-10 md:grid-cols-2" : "mx-auto max-w-[1044px]"}>
+    <section className="flex min-h-[clamp(320px,46.3vw,800px)] items-center justify-center px-[var(--gutter-case)] py-[clamp(72px,8vw,140px)]">
+      <div className={two ? "mx-auto grid w-full max-w-[1568px] gap-y-10 md:grid-cols-2" : "mx-auto w-full max-w-[1141px]"}>
         {columns.map((text, i) => (
           <Reveal key={i} delay={i * 0.12} className="flex justify-center md:px-8">
-            <p className={`mono-copy ${two ? "max-w-[644px]" : "max-w-[812px]"}`}>{text}</p>
+            <p className={two ? "mono-copy max-w-[644px]" : "mono-copy mono-copy--lead max-w-[936px]"}>{text}</p>
           </Reveal>
         ))}
       </div>

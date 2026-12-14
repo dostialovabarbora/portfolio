@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 export function CloseButton({ href }: { href: string }) {
   return (
     <motion.div
-      className="fixed right-[clamp(24px,4.57vw,79px)] top-[clamp(24px,4.63vw,80px)] z-30"
+      className="fixed right-[clamp(24px,4.57vw,79px)] top-[clamp(24px,4.63vw,80px)] z-30 max-md:hidden"
       initial={{ opacity: 0, scale: 0.6 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.4 }}
