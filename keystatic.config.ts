@@ -280,6 +280,7 @@ export default config({
                   directory: "public/media",
                   publicPath: "/media/",
                 }),
+                texture: image("Texture overlay (optional)", "projects"),
                 alt: fields.text({ label: "Alt text" }),
                 background: colour("Background", "#f7f1e4"),
                 fit: fields.select({

@@ -13,9 +13,11 @@ export function MediaTile({
   aspect,
   sizes,
   position = "center",
+  texture,
 }: {
   src: string;
   alt: string;
+  texture?: string | null;
   background: string;
   fit?: "cover" | "contain";
   rounded?: boolean;
@@ -50,6 +52,7 @@ export function MediaTile({
           style={{ objectPosition: `50% ${position === "top" ? "0%" : position === "bottom" ? "100%" : "50%"}` }}
         />
       </motion.div>
+      {texture ? <Texture src={texture} /> : null}
     </motion.div>
   );
 }
@@ -58,6 +61,12 @@ export function MediaTile({
  * Muted looping video with the same reveal as MediaTile. It only plays while
  * on screen (saves battery and data), and shows the poster until it can play.
  */
+/** Film-grain / scratches layer, blended like Figma's colour dodge. */
+export function Texture({ src }: { src: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" aria-hidden className="pointer-events-none absolute inset-0 h-full w-full object-cover mix-blend-color-dodge" />;
+}
+
 export function VideoTile({
   src,
   poster,
@@ -66,9 +75,12 @@ export function VideoTile({
   fit = "cover",
   rounded = true,
   label,
+  texture,
 }: {
   src: string;
   poster?: string | null;
+  /** optional grain/scratch layer blended over the video (Figma: colour dodge) */
+  texture?: string | null;
   background: string;
   aspect?: string;
   fit?: "cover" | "contain";
@@ -105,6 +117,7 @@ export function VideoTile({
         playsInline
         preload="metadata"
       />
+    {texture ? <Texture src={texture} /> : null}
     </motion.div>
   );
 }

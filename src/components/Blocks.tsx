@@ -34,9 +34,9 @@ function BlockView({ block }: { block: Block }) {
       return (
         <div className="px-[var(--gutter-case)]">
           {v.video ? (
-            <VideoTile src={v.video} poster={v.image} background={v.background} fit={v.fit} rounded={v.rounded} label={v.alt} />
+            <VideoTile src={v.video} poster={v.image} background={v.background} fit={v.fit} rounded={v.rounded} label={v.alt} texture={v.texture} />
           ) : (
-            <MediaTile src={v.image!} alt={v.alt} background={v.background} fit={v.fit} rounded={v.rounded} aspect="1648 / 936" sizes={FULL} />
+            <MediaTile src={v.image!} alt={v.alt} background={v.background} fit={v.fit} rounded={v.rounded} aspect="1648 / 936" sizes={FULL} texture={v.texture} />
           )}
         </div>
       );
