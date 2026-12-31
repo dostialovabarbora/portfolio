@@ -20,6 +20,7 @@ blocks:
 - discriminant: image
   value:
     image: /images/projects/the-pump/blocks/0/value/image.webp
+    video: /media/the-pump/blocks/0/value/video.mp4
     background: '#f7f7f7'
     fit: cover
     rounded: true
@@ -60,6 +61,7 @@ blocks:
 - discriminant: image
   value:
     image: /images/projects/the-pump/blocks/6/value/image.webp
+    video: /media/the-pump/blocks/6/value/video.mp4
     background: '#313131'
     fit: cover
     rounded: true
