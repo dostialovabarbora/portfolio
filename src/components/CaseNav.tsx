@@ -139,7 +139,7 @@ export function CaseNav({
             <motion.span
               key="next"
               layout="position"
-              className="relative z-[1] min-w-0 truncate whitespace-nowrap font-headline text-[18px] leading-[0.9] text-black md:text-[24px]"
+              className="relative z-[1] min-w-0 truncate whitespace-nowrap py-[0.15em] font-headline text-[16px] leading-[1.15] text-black md:text-[20px]"
               initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: -14, filter: "blur(4px)" }}
@@ -152,7 +152,7 @@ export function CaseNav({
             <motion.span
               key="title"
               layout="position"
-              className="relative z-[1] min-w-0 truncate whitespace-nowrap font-headline text-[18px] leading-[0.9] text-black md:text-[24px]"
+              className="relative z-[1] min-w-0 truncate whitespace-nowrap py-[0.15em] font-headline text-[16px] leading-[1.15] text-black md:text-[20px]"
               initial={{ opacity: 0, y: -14, filter: "blur(4px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0, y: 14, filter: "blur(4px)" }}

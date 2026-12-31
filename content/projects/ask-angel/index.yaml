@@ -19,51 +19,65 @@ header:
   textColor: '#ffffff'
   image: /images/projects/ask-angel/header/image.webp
 blocks:
+- discriminant: image
+  value:
+    image: /images/projects/ask-angel/blocks/0/value/image.webp
+    video: /media/ask-angel/blocks/0/value/video.mp4
+    background: '#fffffb'
+    fit: cover
+    rounded: true
 - discriminant: pair
   value:
     left:
-      image: /images/projects/ask-angel/blocks/0/value/left/image.webp
-      background: '#f5e5d2'
+      image: /images/projects/ask-angel/blocks/1/value/left/image.webp
+      background: '#f5e4d2'
     right:
-      image: /images/projects/ask-angel/blocks/0/value/right/image.webp
-      background: '#f5e5d2'
+      image: /images/projects/ask-angel/blocks/1/value/right/image.webp
+      background: '#f4ded0'
 - discriminant: image
   value:
-    image: /images/projects/ask-angel/blocks/1/value/image.webp
-    background: '#f8f7f5'
+    image: /images/projects/ask-angel/blocks/2/value/image.webp
+    background: '#f4d9d0'
     fit: cover
-    rounded: false
+    rounded: true
 - discriminant: image
   value:
-    image: /images/projects/ask-angel/blocks/2/value/image.png
+    image: /images/projects/ask-angel/blocks/3/value/image.webp
     background: '#f5e5d2'
     fit: cover
     rounded: true
+- discriminant: pair
+  value:
+    left:
+      image: /images/projects/ask-angel/blocks/4/value/left/image.webp
+      video: /media/ask-angel/blocks/4/value/left/video.mp4
+      background: '#f3e5d1'
+    right:
+      image: /images/projects/ask-angel/blocks/4/value/right/image.webp
+      background: '#d7e3ff'
 - discriminant: text
   value:
     columns:
     - I knew creativity was part of me long before I had the words for it. Design,
       art, and curiosity always felt natural — less like a skill I picked up, more
-      like a lens through which I see the world. For over 11 years, I’ve been turning
-      ambitious ideas into brands, shaping digital products with purpose, and helping
-      visions become something tangible, usable, and alive.
+      like a lens through which I see the world.
 - discriminant: image
   value:
-    image: /images/projects/ask-angel/blocks/4/value/image.webp
-    background: '#5a3b34'
+    image: /images/projects/ask-angel/blocks/6/value/image.webp
+    background: '#63433e'
     fit: cover
     rounded: true
 - discriminant: pair
   value:
     left:
-      image: /images/projects/ask-angel/blocks/5/value/left/image.webp
-      background: '#5a3b34'
+      image: /images/projects/ask-angel/blocks/7/value/left/image.webp
+      background: '#61413c'
     right:
-      image: /images/projects/ask-angel/blocks/5/value/right/image.webp
-      background: '#5a3b34'
+      image: /images/projects/ask-angel/blocks/7/value/right/image.webp
+      background: '#6c4b46'
 - discriminant: image
   value:
-    image: /images/projects/ask-angel/blocks/6/value/image.webp
+    image: /images/projects/ask-angel/blocks/8/value/image.webp
     background: '#f8f7f5'
     fit: cover
     rounded: false
