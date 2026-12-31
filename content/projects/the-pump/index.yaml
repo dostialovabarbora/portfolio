@@ -20,7 +20,7 @@ blocks:
 - discriminant: image
   value:
     image: /images/projects/the-pump/blocks/0/value/image.webp
-    background: '#553631'
+    background: '#f7f7f7'
     fit: cover
     rounded: true
 - discriminant: pair
@@ -30,32 +30,50 @@ blocks:
       background: '#2a2a2a'
     right:
       image: /images/projects/the-pump/blocks/1/value/right/image.webp
-      background: '#000000'
+      background: '#646465'
 - discriminant: image
   value:
     image: /images/projects/the-pump/blocks/2/value/image.webp
-    background: '#f8f7f5'
+    background: '#ff4840'
     fit: cover
-    rounded: false
+    rounded: true
+- discriminant: image
+  value:
+    image: /images/projects/the-pump/blocks/3/value/image.webp
+    background: '#818181'
+    fit: cover
+    rounded: true
+- discriminant: pair
+  value:
+    left:
+      image: /images/projects/the-pump/blocks/4/value/left/image.webp
+      background: '#84858d'
+    right:
+      image: /images/projects/the-pump/blocks/4/value/right/image.webp
+      background: '#000000'
 - discriminant: text
   value:
     columns:
     - I knew creativity was part of me long before I had the words for it. Design,
       art, and curiosity always felt natural — less like a skill I picked up, more
-      like a lens through which I see the world. For over 11 years, I’ve been turning
-      ambitious ideas into brands, shaping digital products with purpose, and helping
-      visions become something tangible, usable, and alive.
+      like a lens through which I see the world.
+- discriminant: image
+  value:
+    image: /images/projects/the-pump/blocks/6/value/image.webp
+    background: '#313131'
+    fit: cover
+    rounded: true
 - discriminant: pair
   value:
     left:
-      image: /images/projects/the-pump/blocks/4/value/left/image.webp
-      background: '#e43c36'
+      image: /images/projects/the-pump/blocks/7/value/left/image.webp
+      background: '#4b4545'
     right:
-      image: /images/projects/the-pump/blocks/4/value/right/image.webp
-      background: '#000000'
+      image: /images/projects/the-pump/blocks/7/value/right/image.webp
+      background: '#a59170'
 - discriminant: image
   value:
-    image: /images/projects/the-pump/blocks/5/value/image.webp
-    background: '#f5e5d2'
+    image: /images/projects/the-pump/blocks/8/value/image.webp
+    background: '#e23a31'
     fit: cover
     rounded: true
