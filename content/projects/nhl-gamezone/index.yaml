@@ -85,7 +85,7 @@ blocks:
         background: '#191b1d'
   - discriminant: image
     value:
-      image: /images/projects/nhl-gamezone/blocks/8/value/image.webp
+      image: /images/projects/nhl-gamezone/blocks/8/value/image.png
       background: '#c8c8c8'
       fit: cover
       rounded: true
