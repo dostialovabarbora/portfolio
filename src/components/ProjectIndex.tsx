@@ -152,7 +152,7 @@ function DetailTag({ text, d, j, reduce }: { text: string; d: MotionValue<number
   return (
     <motion.li
       style={{ opacity, y }}
-      className="whitespace-nowrap bg-black/[0.08] p-[clamp(8px,0.58vw,10px)] font-display text-[clamp(14px,1.04vw,18px)] leading-none tracking-[-0.02em]"
+      className="whitespace-nowrap bg-black/[0.08] p-[clamp(8px,0.58vw,10px)] font-display text-[clamp(14px,1.04vw,18px)] leading-none tracking-[-0.02em] will-change-[transform,opacity]"
     >
       {text}
     </motion.li>
@@ -170,7 +170,7 @@ function DetailBody({ item, focus, i, reduce }: { item: IndexItem; focus: Motion
       {item.summary ? (
         <motion.p
           style={{ opacity, y, filter }}
-          className="font-headline text-[clamp(15px,0.98vw,17px)] leading-[1.4] tracking-[0.01em] text-black/[0.64]"
+          className="font-headline text-[clamp(15px,0.98vw,17px)] leading-[1.4] tracking-[0.01em] text-black/[0.64] will-change-[transform,opacity,filter]"
         >
           {item.summary}
         </motion.p>
@@ -234,7 +234,7 @@ function Covers({ items }: { items: IndexItem[] }) {
     <div className="md:-mx-[calc(var(--gutter)-clamp(16px,2.31vw,40px))] md:grid md:grid-cols-[1fr_63.25vw]">
       {/* Desktop: the details stay put beside the cover in the middle of the screen */}
       <div className="relative hidden md:block">
-        <div className="sticky" style={{ top: `calc(50svh - ${coverH / 2}px)`, height: coverH || undefined }}>
+        <div className="sticky [transform:translateZ(0)]" style={{ top: `calc(50svh - ${coverH / 2}px)`, height: coverH || undefined }}>
           <p className="sr-only" aria-live="polite">
             {item.title}
           </p>
@@ -253,7 +253,7 @@ function Covers({ items }: { items: IndexItem[] }) {
               ))}
             </span>
           </Link>
-          <div className="absolute left-0 top-[36.8%] w-full max-w-[min(440px,calc(100%-32px))]" aria-hidden>
+          <div className="absolute left-0 top-[36.8%] w-[min(440px,calc(100%-6.66vw))]" aria-hidden>
             {items.map((it, i) => (
               <DetailBody key={it.slug} item={it} focus={focus} i={i} reduce={reduce} />
             ))}
