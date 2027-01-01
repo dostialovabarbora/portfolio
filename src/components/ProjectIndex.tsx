@@ -77,6 +77,8 @@ const COVER_RATIO = 690 / 1093;
 function CoverMedia({ item, priority }: { item: IndexItem; priority?: boolean }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLVideoElement>(null);
+  // The cover image shows until the video is actually playing, then the video fades in over it.
+  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
@@ -103,13 +105,13 @@ function CoverMedia({ item, priority }: { item: IndexItem; priority?: boolean })
         <video
           ref={ref}
           src={item.coverVideo}
-          poster={item.cover ?? undefined}
+          onPlaying={() => setPlaying(true)}
           muted
           loop
           playsInline
           preload="metadata"
           aria-hidden
-          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1100ms] ease-[var(--ease-out)] group-hover:scale-[1.03]"
+          className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-[700ms,1100ms] ease-[var(--ease-out)] group-hover:scale-[1.03] ${playing || !item.cover ? "opacity-100" : "opacity-0"}`}
         />
       ) : null}
     </>

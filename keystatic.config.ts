@@ -256,7 +256,7 @@ export default config({
         thumbnail: image("Cover image (homepage, 1093 × 690 or larger)", "projects"),
         coverVideo: fields.file({
           label: "Cover video (optional)",
-          description: "MP4 (H.264). Plays muted on a loop instead of the cover image; the image stays as its still frame",
+          description: "MP4, muted loop. Keep the cover image above as well: it shows in the list view and until the video starts, then the video fades in over it.",
           directory: "public/media",
           publicPath: "/media/",
         }),
