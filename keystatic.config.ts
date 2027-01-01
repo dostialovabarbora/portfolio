@@ -207,8 +207,12 @@ export default config({
         tagline: fields.text({ label: "Short description (search & sharing)", multiline: true }),
         client: fields.text({ label: "Client", description: "Shown in the lines view, e.g. National Hockey League" }),
         indexTitle: fields.text({
-          label: "Short name on the homepage",
-          description: "Optional, e.g. NHL instead of NHL Gamezone",
+          label: "Name on the homepage (covers view)",
+          description: "Optional, e.g. NHL – GameZone. Leave empty to use the title.",
+        }),
+        listTitle: fields.text({
+          label: "Name in the list view",
+          description: "Optional shorter name for the list view, e.g. NHL. Leave empty to use the name above.",
         }),
         summary: fields.text({
           label: "Homepage description",

@@ -28,6 +28,7 @@ export async function getProjects() {
 export type IndexItem = {
   slug: string;
   title: string;
+  listTitle: string;
   client: string;
   year: string;
   summary: string;
@@ -42,6 +43,7 @@ export async function getIndexItems(): Promise<IndexItem[]> {
   return projects.map(({ slug, entry }) => ({
     slug,
     title: entry.indexTitle || entry.title,
+    listTitle: entry.listTitle || entry.indexTitle || entry.title,
     client: entry.client,
     year: entry.year,
     summary: entry.summary,

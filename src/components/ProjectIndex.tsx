@@ -17,23 +17,6 @@ import { ToggleLoop, WorkWord } from "./Drawings";
 type View = "covers" | "lines";
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/* ---------- labels ---------- */
-function Labels({ items, className = "" }: { items: string[]; className?: string }) {
-  if (!items.length) return null;
-  return (
-    <ul className={`flex flex-wrap gap-1.5 ${className}`}>
-      {items.map((s) => (
-        <li
-          key={s}
-          className="label-pill whitespace-nowrap border border-ink px-[clamp(6px,0.46vw,8px)] py-[clamp(4px,0.35vw,6px)] font-display text-[clamp(12px,0.93vw,16px)] leading-[1.2] tracking-[-0.02em]"
-        >
-          {s}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /* ---------- view toggle (Figma: covers / list icons, 40px, inactive at 24%) ---------- */
 function CoversIcon() {
   return (
@@ -328,14 +311,14 @@ function Line({ item, index }: { item: IndexItem; index: number }) {
         onMouseLeave={() => setHover(false)}
         onFocus={() => setHover(true)}
         onBlur={() => setHover(false)}
-        className="relative grid grid-cols-[1fr_auto] items-center gap-4 px-[clamp(12px,2.31vw,40px)] py-[clamp(20px,2.31vw,40px)] transition-colors duration-300 md:grid-cols-[41.67%_1fr_auto]"
+        className="relative grid grid-cols-[1fr_auto] items-center gap-4 py-[clamp(24px,2.89vw,50px)] transition-colors duration-300 md:grid-cols-[42.5%_1fr_auto]"
         style={{ background: hover ? "var(--sand)" : "transparent" }}
       >
-        <span className="font-display text-[clamp(26px,2.31vw,40px)] leading-[1.2] tracking-[-0.02em]">{item.title}</span>
+        <span className="font-display text-[clamp(22px,1.85vw,32px)] uppercase leading-[1.2] tracking-[-0.02em]">{item.listTitle}</span>
         <span className="hidden font-display text-[clamp(15px,1.16vw,20px)] leading-[1.2] tracking-[-0.02em] text-black/[0.48] md:block">
           {item.client}
         </span>
-        <Labels items={item.tags.filter((t) => t.trim() !== item.year)} className="hidden justify-end sm:flex" />
+        <Tags items={item.tags} className="hidden justify-end sm:flex" />
 
         {/* Hover preview — 280 × 180, radius 16, between the name and client columns */}
         {item.cover ? (
@@ -385,6 +368,7 @@ export function ProjectIndex({ items }: { items: IndexItem[] }) {
           ) : (
             <motion.ul
               key="lines"
+              className="md:-mx-[calc(var(--gutter)-clamp(16px,2.31vw,40px))]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
