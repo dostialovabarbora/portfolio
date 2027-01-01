@@ -4,62 +4,69 @@ order: 10
 year: '2026'
 headline: IRONMAN, the app for one of the world’s toughest endurance challenges.
 headlineLead: IRONMAN
-tagline: The IRONMAN app, built for athletes who sign up for the impossible and the people behind them, with live tracking, race-day updates and results.
+tagline: >-
+  The IRONMAN app, built for athletes who sign up for the impossible and the
+  people behind them, with live tracking, race-day updates and results.
 client: IRONMAN Triathlon
+summary: >-
+  Built for athletes who sign up for the impossible, and for the people behind
+  them every step of the way. The IRONMAN app follows the whole journey, from
+  the first training block to the final stretch, with live tracking, race-day
+  updates and results. Whether you're racing or cheering, you never miss a
+  moment.
+tags:
+  - Mobile App
+  - Visual Direction
+  - '2026'
 thumbnail: /images/projects/ironman/thumbnail.webp
+coverVideo: /media/ironman/coverVideo.mp4
 header:
   background: '#b11e30'
   textColor: '#ffffff'
 blocks:
-- discriminant: pair
-  value:
-    left:
-      image: /images/projects/ironman/blocks/0/value/left/image.webp
-      video: /media/ironman/blocks/0/value/left/video.mp4
-      background: '#c8102e'
-    right:
-      image: /images/projects/ironman/blocks/0/value/right/image.webp
-      background: '#080808'
-- discriminant: image
-  value:
-    image: /images/projects/ironman/blocks/1/value/image.webp
-    background: '#d4d4d4'
-    fit: cover
-    rounded: true
-- discriminant: image
-  value:
-    image: /images/projects/ironman/blocks/2/value/image.webp
-    background: '#000000'
-    fit: cover
-    rounded: true
-- discriminant: text
-  value:
-    columns:
-    - I knew creativity was part of me long before I had the words for it. Design,
-      art, and curiosity always felt natural — less like a skill I picked up, more
-      like a lens through which I see the world. For over 11 years, I’ve been turning
-      ambitious ideas into brands, shaping digital products with purpose, and helping
-      visions become something tangible, usable, and alive.
-- discriminant: image
-  value:
-    image: /images/projects/ironman/blocks/4/value/image.webp
-    background: '#171717'
-    fit: cover
-    rounded: true
-- discriminant: pair
-  value:
-    left:
-      image: /images/projects/ironman/blocks/5/value/left/image.webp
-      background: '#9b8f87'
-    right:
-      image: /images/projects/ironman/blocks/5/value/right/image.webp
-      video: /media/ironman/blocks/5/value/right/video.mov
-      background: '#c60f2d'
-summary: Built for athletes who sign up for the impossible, and for the people behind
-  them every step of the way. The IRONMAN app follows the whole journey, from the
-  first training block to the final stretch, with live tracking, race-day updates
-  and results. Whether you're racing or cheering, you never miss a moment.
-tags:
-- Mobile App
-- Visual Direction
-- '2026'
+  - discriminant: pair
+    value:
+      left:
+        image: /images/projects/ironman/blocks/0/value/left/image.webp
+        video: /media/ironman/blocks/0/value/left/video.mp4
+        background: '#c8102e'
+      right:
+        image: /images/projects/ironman/blocks/0/value/right/image.webp
+        background: '#080808'
+  - discriminant: image
+    value:
+      image: /images/projects/ironman/blocks/1/value/image.webp
+      background: '#d4d4d4'
+      fit: cover
+      rounded: true
+  - discriminant: image
+    value:
+      image: /images/projects/ironman/blocks/2/value/image.webp
+      background: '#000000'
+      fit: cover
+      rounded: true
+  - discriminant: text
+    value:
+      columns:
+        - >-
+          I knew creativity was part of me long before I had the words for it.
+          Design, art, and curiosity always felt natural — less like a skill I
+          picked up, more like a lens through which I see the world. For over 11
+          years, I’ve been turning ambitious ideas into brands, shaping digital
+          products with purpose, and helping visions become something tangible,
+          usable, and alive.
+  - discriminant: image
+    value:
+      image: /images/projects/ironman/blocks/4/value/image.webp
+      background: '#171717'
+      fit: cover
+      rounded: true
+  - discriminant: pair
+    value:
+      left:
+        image: /images/projects/ironman/blocks/5/value/left/image.webp
+        background: '#9b8f87'
+      right:
+        image: /images/projects/ironman/blocks/5/value/right/image.webp
+        video: /media/ironman/blocks/5/value/right/video.mov
+        background: '#c60f2d'
