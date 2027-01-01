@@ -323,7 +323,7 @@ function Line({ item, index }: { item: IndexItem; index: number }) {
         {item.cover ? (
           <motion.span
             aria-hidden
-            className="pointer-events-none absolute left-[calc(19.4%)] top-1/2 hidden aspect-[280/180] w-[clamp(180px,16.2vw,280px)] overflow-hidden rounded-[16px] shadow-[0_24px_50px_-24px_rgba(0,0,0,0.45)] md:block"
+            className="pointer-events-none absolute left-[calc(19.4%)] top-1/2 hidden aspect-[280/180] w-[clamp(180px,16.2vw,280px)] overflow-hidden rounded-[16px] md:block"
             initial={false}
             animate={hover ? { opacity: 1, scale: 1, y: "-50%" } : { opacity: 0, scale: reduce ? 1 : 0.85, y: "-42%" }}
             transition={{ type: "spring", stiffness: 300, damping: 26 }}
