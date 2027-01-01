@@ -162,3 +162,15 @@ a:focus-visible .link-arrow {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* About hero video: fade the frame's edges into the page so Safari/macOS video
+   colour handling (video white ≠ page white on some displays) never shows a box.
+   The character sits between ~15% and ~91% of the height, well inside the fade. */
+.hero-feather {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 11%, #000 96%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 11%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
