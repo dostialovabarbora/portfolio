@@ -9,11 +9,8 @@ headlineLead: Ask Angel
 tagline: Going to say something right here, yeehaaw. Testing this two liner, brace
   yourself.
 client: Health & tracking
-services:
-- branding
-- mobile-app
-coverShape: wide
 thumbnail: /images/projects/ask-angel/thumbnail.webp
+coverVideo: /media/ask-angel/coverVideo.mp4
 header:
   background: '#c86f34'
   textColor: '#ffffff'
@@ -81,3 +78,12 @@ blocks:
     background: '#f8f7f5'
     fit: cover
     rounded: false
+summary: Most health apps track everything and motivate no one. Ask Angel turns daily
+  goals into small, friendly check-ins. A warm visual language and a cheerful character
+  made the experience feel supportive rather than clinical, so users want to come
+  back every day.
+tags:
+- Branding
+- Mobile App
+- Website
+- '2025'

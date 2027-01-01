@@ -8,10 +8,6 @@ headlineLead: IRONMAN
 tagline: Going to say something right here, yeehaaw. Testing this two liner, brace
   yourself.
 client: IRONMAN Triathlon
-services:
-- mobile-app
-- product-design
-coverShape: tall
 thumbnail: /images/projects/ironman/thumbnail.webp
 header:
   background: '#b11e30'
@@ -61,3 +57,11 @@ blocks:
       image: /images/projects/ironman/blocks/5/value/right/image.webp
       video: /media/ironman/blocks/5/value/right/video.mov
       background: '#c60f2d'
+summary: Built for athletes who sign up for the impossible, and for the people behind
+  them every step of the way. The IRONMAN app follows the whole journey, from the
+  first training block to the final stretch, with live tracking, race-day updates
+  and results. Whether you're racing or cheering, you never miss a moment.
+tags:
+- Mobile App
+- Visual Direction
+- '2026'

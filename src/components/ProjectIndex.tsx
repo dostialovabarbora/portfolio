@@ -2,14 +2,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
-import type { CoverShape, IndexItem } from "@/lib/content";
+import { useEffect, useRef, useState } from "react";
+import type { IndexItem } from "@/lib/content";
 import { ToggleLoop, WorkWord } from "./Drawings";
 
 type View = "covers" | "lines";
 const ease = [0.22, 1, 0.36, 1] as const;
-/** Cover proportions from the Figma frame (507 wide). */
-const SHAPE: Record<CoverShape, string> = { tall: "507 / 660", square: "1 / 1", wide: "507 / 380" };
 
 /* ---------- labels ---------- */
 function Labels({ items, className = "" }: { items: string[]; className?: string }) {
@@ -65,34 +63,171 @@ function ViewButton({ label, active, onClick, children }: { label: string; activ
   );
 }
 
-/* ---------- covers ---------- */
-function Cover({ item, index, shape }: { item: IndexItem; index: number; shape?: CoverShape }) {
-  const reduce = useReducedMotion();
+/* ---------- covers (Figma 1713:17559, scroll behaviour after koto.com) ---------- */
+/** Free-text tags from the CMS (Figma: 8% black fill, 18px Suisse, 10px padding, 8px gap). */
+function Tags({ items, className = "" }: { items: string[]; className?: string }) {
+  if (!items.length) return null;
   return (
-    <motion.li
-      initial={reduce ? false : { opacity: 0, y: 48 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
-      transition={{ duration: 0.9, delay: (index % 3) * 0.08, ease }}
-    >
-      <Link href={`/work/${item.slug}`} className="group block">
-        <div className="relative overflow-hidden bg-sand" style={{ aspectRatio: SHAPE[shape ?? item.coverShape] }}>
-          {item.cover ? (
-            <Image quality={90}
-              src={item.cover}
-              alt={item.title}
-              fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
-              className="object-cover transition-transform duration-[1100ms] ease-[var(--ease-out)] group-hover:scale-[1.04]"
-            />
-          ) : null}
+    <ul className={`flex flex-wrap gap-2 ${className}`}>
+      {items.map((t, i) => (
+        <li
+          key={`${t}-${i}`}
+          className="whitespace-nowrap bg-black/[0.08] p-[clamp(8px,0.58vw,10px)] font-display text-[clamp(14px,1.04vw,18px)] leading-none tracking-[-0.02em]"
+        >
+          {t}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+const COVER_RATIO = 690 / 1093;
+
+function CoverMedia({ item, priority }: { item: IndexItem; priority?: boolean }) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting && !reduce ? v.play().catch(() => {}) : v.pause()), {
+      rootMargin: "100px 0px",
+    });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [reduce]);
+  return (
+    <>
+      {item.cover ? (
+        <Image
+          quality={90}
+          src={item.cover}
+          alt={item.title}
+          fill
+          priority={priority}
+          sizes="(max-width: 768px) 100vw, 64vw"
+          className="object-cover transition-transform duration-[1100ms] ease-[var(--ease-out)] group-hover:scale-[1.03]"
+        />
+      ) : null}
+      {item.coverVideo ? (
+        <video
+          ref={ref}
+          src={item.coverVideo}
+          poster={item.cover ?? undefined}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1100ms] ease-[var(--ease-out)] group-hover:scale-[1.03]"
+        />
+      ) : null}
+    </>
+  );
+}
+
+const swap = { duration: 0.45, ease };
+
+function Covers({ items }: { items: IndexItem[] }) {
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const [coverH, setCoverH] = useState(0);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  // The cover crossing the middle of the screen is the active one.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const els = [...list.querySelectorAll<HTMLElement>("[data-cover]")];
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.cover));
+      },
+      { rootMargin: "-50% 0px -50% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    const measure = () => setCoverH(els[0]?.getBoundingClientRect().height ?? 0);
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (els[0]) ro.observe(els[0]);
+    return () => {
+      io.disconnect();
+      ro.disconnect();
+    };
+  }, [items.length]);
+
+  const item = items[active] ?? items[0];
+  if (!item) return null;
+
+  return (
+    <div className="md:-mx-[calc(var(--gutter)-clamp(16px,2.31vw,40px))] md:grid md:grid-cols-[1fr_63.25vw]">
+      {/* Desktop: the details stay put beside the cover in the middle of the screen */}
+      <div className="relative hidden md:block">
+        <div
+          className="sticky"
+          style={{ top: `calc(50svh - ${coverH / 2}px)`, height: coverH || undefined }}
+          aria-live="polite"
+        >
+          <Link href={`/work/${item.slug}`} className="block overflow-hidden pt-[clamp(14px,1.39vw,24px)]">
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.h3
+                key={item.slug}
+                className="pr-8 font-headline text-[clamp(24px,1.85vw,32px)] font-normal uppercase leading-[0.9]"
+                initial={reduce ? { opacity: 0 } : { y: "110%" }}
+                animate={{ y: "0%", opacity: 1 }}
+                exit={reduce ? { opacity: 0 } : { y: "-110%" }}
+                transition={swap}
+              >
+                {item.title}
+              </motion.h3>
+            </AnimatePresence>
+          </Link>
+          <div className="absolute left-0 top-[36.8%] w-full max-w-[min(440px,calc(100%-32px))]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={item.slug}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14, filter: "blur(6px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, filter: "blur(4px)", transition: { duration: 0.18 } }}
+                transition={swap}
+              >
+                {item.summary ? (
+                  <p className="font-headline text-[clamp(15px,0.98vw,17px)] leading-[1.4] tracking-[0.01em] text-black/[0.64]">{item.summary}</p>
+                ) : null}
+                <Tags items={item.tags} className="mt-6" />
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <span className="font-display text-[clamp(22px,1.62vw,28px)] leading-[1.2] tracking-[-0.02em]">{item.title}</span>
-          <Labels items={item.services} />
-        </div>
-      </Link>
-    </motion.li>
+      </div>
+
+      {/* Covers: the one in the middle is lit, the rest step back */}
+      <ul ref={listRef} className="flex flex-col gap-[clamp(40px,5vw,64px)] md:gap-[clamp(12px,1.16vw,20px)]">
+        {items.map((it, i) => (
+          <li key={it.slug} data-cover={i}>
+            <Link href={`/work/${it.slug}`} className="group block">
+              <motion.div
+                className="relative overflow-hidden rounded-[8px] bg-sand"
+                style={{ aspectRatio: `1 / ${COVER_RATIO}` }}
+                initial={reduce ? false : { opacity: 0, y: 48 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                transition={{ duration: 0.9, ease }}
+              >
+                <div className={`absolute inset-0 transition-opacity duration-700 ease-[var(--ease-out)] ${i === active ? "" : "md:opacity-[0.36]"}`}>
+                  <CoverMedia item={it} priority={i === 0} />
+                </div>
+              </motion.div>
+              {/* Phones: details under each cover */}
+              <div className="mt-4 md:hidden">
+                <h3 className="font-headline text-[24px] font-normal uppercase leading-[0.9]">{it.title}</h3>
+                {it.summary ? <p className="mt-3 font-headline text-[15px] leading-[1.4] tracking-[0.01em] text-black/[0.64]">{it.summary}</p> : null}
+                <Tags items={it.tags} className="mt-4" />
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -121,7 +256,7 @@ function Line({ item, index }: { item: IndexItem; index: number }) {
         <span className="hidden font-display text-[clamp(15px,1.16vw,20px)] leading-[1.2] tracking-[-0.02em] text-black/[0.48] md:block">
           {item.client}
         </span>
-        <Labels items={item.services} className="hidden justify-end sm:flex" />
+        <Labels items={item.tags.filter((t) => t.trim() !== item.year)} className="hidden justify-end sm:flex" />
 
         {/* Hover preview — 280 × 180, radius 16, between the name and client columns */}
         {item.cover ? (
@@ -162,21 +297,12 @@ export function ProjectIndex({ items }: { items: IndexItem[] }) {
         </div>
       </header>
 
-      <div className="mt-[clamp(56px,6.94vw,120px)]">
+      <div className={view === "covers" ? "mt-[clamp(48px,4.63vw,80px)]" : "mt-[clamp(56px,6.94vw,120px)]"}>
         <AnimatePresence mode="wait" initial={false}>
           {view === "covers" ? (
-            <motion.ul
-              key="covers"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="grid items-start gap-x-[clamp(12px,1.39vw,24px)] gap-y-[clamp(40px,4.63vw,80px)] sm:grid-cols-2 lg:grid-cols-3"
-            >
-              {items.map((item, i) => (
-                <Cover key={item.slug} item={item} index={i} />
-              ))}
-            </motion.ul>
+            <motion.div key="covers" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+              <Covers items={items} />
+            </motion.div>
           ) : (
             <motion.ul
               key="lines"
@@ -193,31 +319,6 @@ export function ProjectIndex({ items }: { items: IndexItem[] }) {
         </AnimatePresence>
         {!items.length ? <p className="py-20 text-center font-display text-muted">New work is on its way.</p> : null}
       </div>
-    </section>
-  );
-}
-
-/* ---------- "Check out other projects" (Figma 1390:45569) ---------- */
-/** Always large → small → medium from left to right, whatever each project's own cover shape is. */
-const OTHER_SHAPES: CoverShape[] = ["tall", "wide", "square"];
-
-export function OtherProjects({ items }: { items: IndexItem[] }) {
-  if (!items.length) return null;
-  return (
-    <section className="px-[var(--gutter)] pb-[var(--gutter)] pt-[clamp(96px,9.26vw,160px)]" aria-labelledby="other-projects">
-      <h2
-        id="other-projects"
-        className="text-center font-headline text-[clamp(32px,2.78vw,48px)] font-medium uppercase leading-[0.9]"
-      >
-        Check out
-        <br />
-        other projects
-      </h2>
-      <ul className="mt-[clamp(40px,4.63vw,80px)] grid items-start gap-x-[clamp(12px,1.39vw,24px)] gap-y-[clamp(40px,4.63vw,80px)] sm:grid-cols-2 lg:grid-cols-3">
-        {items.slice(0, 3).map((item, i) => (
-          <Cover key={item.slug} item={item} index={i} shape={OTHER_SHAPES[i]} />
-        ))}
-      </ul>
     </section>
   );
 }

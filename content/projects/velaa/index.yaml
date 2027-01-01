@@ -10,12 +10,16 @@ tagline: 'Full website rebuild for Velaa Private Island, one of the Maldives'' m
 
   A place you don’t just visit. You belong.'
 client: Velaa Private Island Maldives
-indexTitle: Velaa Island
-services:
-- website
-- visual-direction
-coverShape: tall
-thumbnail: /images/projects/velaa/thumbnail.png
+indexTitle: Velaa Private Island Maldives
+summary: Velaa began as a family's private home, and the website needed to feel the
+  same way. Villas, dining and experiences unfold through slow scrolling, generous
+  space and editorial storytelling. It's a digital welcome to the Maldives' best-kept
+  secret.
+tags:
+- Website
+- Visual Direction
+- '2025'
+thumbnail: /images/projects/velaa/thumbnail.webp
 header:
   background: '#b79257'
   textColor: '#ffffff'

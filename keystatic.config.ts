@@ -228,22 +228,23 @@ export default config({
           label: "Short name on the homepage",
           description: "Optional, e.g. NHL instead of NHL Gamezone",
         }),
-        services: fields.multiselect({
-          label: "Labels",
-          description: "Shown next to the project on the homepage",
-          options: SERVICES,
-          defaultValue: ["mobile-app"],
+        summary: fields.text({
+          label: "Homepage description",
+          description: "Short paragraph shown next to the cover in Selected work",
+          multiline: true,
         }),
-        coverShape: fields.select({
-          label: "Cover shape",
-          options: [
-            { label: "Tall (507 × 660)", value: "tall" },
-            { label: "Square (507 × 507)", value: "square" },
-            { label: "Wide (507 × 380)", value: "wide" },
-          ],
-          defaultValue: "square",
+        tags: fields.array(fields.text({ label: "Tag" }), {
+          label: "Tags",
+          description: "Type anything, e.g. Mobile App, Visual Direction, 2026. Shown in this order.",
+          itemLabel: (p) => p.value || "Tag",
         }),
-        thumbnail: image("Cover (homepage covers & lines hover)", "projects"),
+        thumbnail: image("Cover image (homepage, 1093 × 690 or larger)", "projects"),
+        coverVideo: fields.file({
+          label: "Cover video (optional)",
+          description: "MP4 (H.264). Plays muted on a loop instead of the cover image; the image stays as its still frame",
+          directory: "public/media",
+          publicPath: "/media/",
+        }),
         header: fields.object(
           {
             background: colour("Background", "#e43c36"),

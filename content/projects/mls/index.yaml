@@ -9,10 +9,6 @@ headlineLead: MLS
 tagline: Going to say something right here, yeehaaw. Testing this two liner, brace
   yourself.
 client: Major League Soccer
-services:
-- mobile-app
-- visual-direction
-coverShape: square
 thumbnail: /images/projects/mls/thumbnail.webp
 header:
   background: '#273456'
@@ -67,3 +63,11 @@ blocks:
     background: '#f8f6f5'
     fit: cover
     rounded: false
+summary: 'A full regular season, then the World Cup, and fans who expect everything
+  the second it happens. The MLS app was redesigned around live matches, with scores,
+  lineups, player stats and highlights always one tap away. The goal was simple: keep
+  up with the game, never slow it down.'
+tags:
+- Mobile App
+- Visual Direction
+- '2025'

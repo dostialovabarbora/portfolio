@@ -3,7 +3,7 @@ import { createReader } from "@keystatic/core/reader";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { imageSize } from "image-size";
-import config, { SERVICES } from "../../keystatic.config";
+import config from "../../keystatic.config";
 
 export const reader = createReader(process.cwd(), config);
 
@@ -32,18 +32,17 @@ export const CATEGORIES = {
 export type Category = keyof typeof CATEGORIES;
 
 
-const serviceLabel = new Map(SERVICES.map((s) => [s.value, s.label]));
 
-export type CoverShape = "tall" | "square" | "wide";
 
 export type IndexItem = {
   slug: string;
   title: string;
   client: string;
   year: string;
-  services: string[];
+  summary: string;
+  tags: string[];
   cover: string | null;
-  coverShape: CoverShape;
+  coverVideo: string | null;
 };
 
 /** Plain, serialisable project data for the client-side index components. */
@@ -54,9 +53,10 @@ export async function getIndexItems(category?: Category): Promise<IndexItem[]> {
     title: entry.indexTitle || entry.title,
     client: entry.client,
     year: entry.year,
-    services: entry.services.map((s) => serviceLabel.get(s) ?? s),
+    summary: entry.summary,
+    tags: entry.tags.filter(Boolean),
     cover: entry.thumbnail,
-    coverShape: entry.coverShape,
+    coverVideo: entry.coverVideo ?? null,
   }));
 }
 

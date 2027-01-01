@@ -8,10 +8,6 @@ headlineLead: The Pump
 tagline: The Pump — A community-building workout platform connecting Arnold Schwarzenegger
   to his fans, supporters and fellow training buffs.
 client: Arnold Schwarzenegger
-services:
-- branding
-- mobile-app
-coverShape: square
 thumbnail: /images/projects/the-pump/thumbnail.webp
 header:
   background: '#e43c36'
@@ -80,3 +76,11 @@ blocks:
     background: '#e23a31'
     fit: cover
     rounded: true
+summary: A fitness app with Arnold Schwarzenegger's legacy behind every rep. The Pump
+  combines guided workouts, progress tracking and a community that keeps you showing
+  up. It's bold enough for the icon behind it, and simple enough for someone picking
+  up their first dumbbell.
+tags:
+- Branding
+- Mobile App
+- '2023'
