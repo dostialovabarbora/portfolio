@@ -311,8 +311,7 @@ function Line({ item, index }: { item: IndexItem; index: number }) {
         onMouseLeave={() => setHover(false)}
         onFocus={() => setHover(true)}
         onBlur={() => setHover(false)}
-        className="relative grid grid-cols-[1fr_auto] items-center gap-4 py-[clamp(24px,2.89vw,50px)] transition-colors duration-300 md:grid-cols-[42.5%_1fr_auto]"
-        style={{ background: hover ? "var(--sand)" : "transparent" }}
+        className="relative grid grid-cols-[1fr_auto] items-center gap-4 py-[clamp(22px,2.37vw,41px)] md:grid-cols-[42.5%_1fr_auto]"
       >
         <span className="font-display text-[clamp(22px,1.85vw,32px)] uppercase leading-[1.2] tracking-[-0.02em]">{item.listTitle}</span>
         <span className="hidden font-display text-[clamp(15px,1.16vw,20px)] leading-[1.2] tracking-[-0.02em] text-black/[0.48] md:block">
@@ -359,7 +358,7 @@ export function ProjectIndex({ items }: { items: IndexItem[] }) {
         </div>
       </header>
 
-      <div className={view === "covers" ? "mt-[clamp(48px,4.63vw,80px)]" : "mt-[clamp(56px,6.94vw,120px)]"}>
+      <div className="mt-[clamp(48px,4.63vw,80px)]">
         <AnimatePresence mode="wait" initial={false}>
           {view === "covers" ? (
             <motion.div key="covers" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
