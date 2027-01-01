@@ -63,6 +63,38 @@ gallery:
     alt: Barbora in a white hooded jacket and yellow goggles
     background: '#191516'
     focus: bottom
+    flip: true
+races:
+  label: Flip me
+  sections:
+    - heading: marathons
+      columns:
+        - |-
+          Prague, 2024
+          Berlin, 2024
+          Prague, 2025
+          Chicago, 2025
+        - |-
+          Prague, 2026
+          Frankfurt, 2026
+          Boston, 2027
+      goal: 'Goals: Finish Abbott World Majors, sub 3 hrs'
+    - heading: half-marathons
+      columns:
+        - |-
+          Olomouc, 2023
+          Prague, 2024
+          Ústí n. L, 2024
+        - |-
+          Lisbon, 2025
+          Berlin, 2025
+          Olomouc, 2025
+          Copenhagen, 2025
+        - |-
+          Prague, 2026
+          Karlovy Vary, 2026
+          Cardiff, 2026
+      goal: 'Goals: Finish Superhalfs, sub 1:27-1:25'
 services:
   - Creative & visual direction
   - Branding

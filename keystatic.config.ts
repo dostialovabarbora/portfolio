@@ -137,8 +137,37 @@ export default config({
               ],
               defaultValue: "center",
             }),
+            flip: fields.checkbox({
+              label: "Flip card",
+              description: "Click to flip it over and show the race list below",
+              defaultValue: false,
+            }),
           }),
-          { label: "Gallery (2 tiles)", itemLabel: (p) => p.fields.alt.value || "Tile" }
+          { label: "Gallery (2 tiles)", itemLabel: (p) => (p.fields.flip.value ? "↻ " : "") + (p.fields.alt.value || "Tile") }
+        ),
+        races: fields.object(
+          {
+            label: fields.text({ label: "Hover label", defaultValue: "Flip me" }),
+            sections: fields.array(
+              fields.object({
+                heading: fields.select({
+                  label: "Hand-drawn heading",
+                  options: [
+                    { label: "Marathons", value: "marathons" },
+                    { label: "Half-marathons", value: "half-marathons" },
+                  ],
+                  defaultValue: "marathons",
+                }),
+                columns: fields.array(
+                  fields.text({ label: "Races", description: "One race per line, e.g. Berlin, 2025", multiline: true }),
+                  { label: "Columns (up to 3)", itemLabel: (p) => p.value.split("\n")[0] || "Column", validation: { length: { max: 3 } } }
+                ),
+                goal: fields.text({ label: "Goal", description: "Shown in grey under the races" }),
+              }),
+              { label: "Sections", itemLabel: (p) => (p.fields.heading.value === "marathons" ? "Marathons" : "Half-marathons") }
+            ),
+          },
+          { label: "Flip card: race list (back side)" }
         ),
         services: fields.array(fields.text({ label: "Service" }), {
           label: "Services",

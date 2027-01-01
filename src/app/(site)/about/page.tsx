@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AboutHero } from "@/components/AboutHero";
 import { ExperienceRow } from "@/components/ExperienceRow";
+import { FlipTile } from "@/components/FlipTile";
 import { MediaTile } from "@/components/Media";
 import { Reveal } from "@/components/Reveal";
 import { SiteNav } from "@/components/SiteNav";
@@ -36,9 +37,19 @@ export default async function AboutPage() {
         {/* Gallery */}
         <section className="grid gap-[clamp(10px,1.16vw,20px)] px-[var(--gutter)] md:grid-cols-2">
           {about.gallery.map((tile, i) =>
-            tile.image ? (
+            !tile.image ? null : tile.flip && about.races.sections.length ? (
+              <FlipTile
+                key={i}
+                src={tile.image}
+                alt={tile.alt}
+                background={tile.background}
+                position={tile.focus}
+                label={about.races.label || "Flip me"}
+                sections={about.races.sections}
+              />
+            ) : (
               <MediaTile key={i} src={tile.image} alt={tile.alt} background={tile.background} position={tile.focus} aspect="1 / 1" sizes="(max-width: 768px) 100vw, 46vw" />
-            ) : null
+            )
           )}
         </section>
 
