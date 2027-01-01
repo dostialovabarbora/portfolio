@@ -27,41 +27,62 @@ blocks:
     left:
       image: /images/projects/nhl-gamezone/blocks/0/value/left/image.webp
       video: /media/nhl-gamezone/blocks/0/value/left/video.mp4
-      background: '#000000'
+      background: '#c7c7c7'
     right:
       image: /images/projects/nhl-gamezone/blocks/0/value/right/image.webp
-      background: '#000000'
+      background: '#0c0c0c'
 - discriminant: image
   value:
-    image: /images/projects/nhl-gamezone/blocks/1/value/image.png
-    background: '#dfe8ee'
+    image: /images/projects/nhl-gamezone/blocks/1/value/image.webp
+    video: /media/nhl-gamezone/blocks/1/value/video.mp4
+    background: '#b4b4b4'
     fit: cover
     rounded: true
 - discriminant: image
   value:
     image: /images/projects/nhl-gamezone/blocks/2/value/image.webp
-    background: '#f8f7f5'
+    background: '#2a1f45'
     fit: cover
-    rounded: false
-- discriminant: text
-  value:
-    columns:
-    - I knew creativity was part of me long before I had the words for it. Design,
-      art, and curiosity always felt natural — less like a skill I picked up, more
-      like a lens through which I see the world. For over 11 years, I’ve been turning
-      ambitious ideas into brands, shaping digital products with purpose, and helping
-      visions become something tangible, usable, and alive.
+    rounded: true
 - discriminant: image
   value:
-    image: /images/projects/nhl-gamezone/blocks/4/value/image.png
-    background: '#2a1f5c'
+    image: /images/projects/nhl-gamezone/blocks/3/value/image.webp
+    video: /media/nhl-gamezone/blocks/3/value/video.mp4
+    background: '#c7c7c7'
     fit: cover
     rounded: true
 - discriminant: pair
   value:
     left:
-      image: /images/projects/nhl-gamezone/blocks/5/value/left/image.webp
-      background: '#000000'
+      image: /images/projects/nhl-gamezone/blocks/4/value/left/image.webp
+      background: '#2c2a28'
     right:
-      image: /images/projects/nhl-gamezone/blocks/5/value/right/image.png
-      background: '#000000'
+      image: /images/projects/nhl-gamezone/blocks/4/value/right/image.webp
+      background: '#f1461c'
+- discriminant: text
+  value:
+    columns:
+    - I knew creativity was part of me long before I had the words for it. Design,
+      art, and curiosity always felt natural — less like a skill I picked up, more
+      like a lens through which I see the world.
+- discriminant: image
+  value:
+    image: /images/projects/nhl-gamezone/blocks/6/value/image.webp
+    background: '#c6dcec'
+    fit: cover
+    rounded: true
+- discriminant: pair
+  value:
+    left:
+      image: /images/projects/nhl-gamezone/blocks/7/value/left/image.webp
+      video: /media/nhl-gamezone/blocks/7/value/left/video.mp4
+      background: '#191b1d'
+    right:
+      image: /images/projects/nhl-gamezone/blocks/7/value/right/image.webp
+      background: '#191b1d'
+- discriminant: image
+  value:
+    image: /images/projects/nhl-gamezone/blocks/8/value/image.webp
+    background: '#c8c8c8'
+    fit: cover
+    rounded: true
