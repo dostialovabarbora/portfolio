@@ -26,16 +26,6 @@ const colour = (label: string, defaultValue: string) =>
     validation: { length: { min: 4, max: 9 } },
   });
 
-export const SERVICES = [
-  { label: "Branding", value: "branding" },
-  { label: "Mobile App", value: "mobile-app" },
-  { label: "Website", value: "website" },
-  { label: "Visual Direction", value: "visual-direction" },
-  { label: "Product Design", value: "product-design" },
-  { label: "Motion", value: "motion" },
-  { label: "Illustration", value: "illustration" },
-];
-
 export default config({
   // Local `npm run dev` always edits the files on disk (whatever branch you're on);
   // the deployed site edits through GitHub.
@@ -203,14 +193,6 @@ export default config({
       schema: {
         title: fields.slug({ name: { label: "Title" } }),
         published: fields.checkbox({ label: "Published", defaultValue: true }),
-        category: fields.select({
-          label: "Category",
-          options: [
-            { label: "Digital mark", value: "digital-mark" },
-            { label: "Imagination", value: "imagination" },
-          ],
-          defaultValue: "digital-mark",
-        }),
         order: fields.integer({ label: "Order (lower = first)", defaultValue: 10 }),
         year: fields.text({ label: "Year", defaultValue: "2026" }),
         headline: fields.text({
@@ -253,7 +235,6 @@ export default config({
               description: "Leave empty for a flat colour",
             }),
             textColor: colour("Text colour (before scrolling)", "#ffffff"),
-            image: image("Image next to title (not used in the current layout)", "projects"),
           },
           { label: "Header" }
         ),
@@ -321,19 +302,6 @@ export default config({
                   alt: fields.text({ label: "Alt text" }),
                   background: colour("Background", "#000000"),
                 }),
-              }),
-            },
-            video: {
-              label: "Video",
-              itemLabel: () => "Video",
-              schema: fields.object({
-                src: fields.file({
-                  label: "Video file (mp4/webm)",
-                  directory: "public/media",
-                  publicPath: "/media/",
-                }),
-                poster: image("Poster image", "projects"),
-                background: colour("Background", "#000000"),
               }),
             },
           },

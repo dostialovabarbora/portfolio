@@ -22,10 +22,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (!project || !project.published) notFound();
 
   // The project that follows this one (wrapping round), never the one that's open.
-  const all = await getIndexItems(project.category);
+  const all = await getIndexItems();
   const index = all.findIndex((p) => p.slug === slug);
   const others = [...all.slice(index + 1), ...all.slice(0, Math.max(0, index))].filter((p) => p.slug !== slug).slice(0, 3);
-  const back = project.category === "digital-mark" ? "/" : `/${project.category}`;
 
   return (
     <div className="relative min-h-screen">
@@ -45,7 +44,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </main>
       <CaseNav
         title={project.indexTitle || project.title}
-        backHref={back}
+        backHref="/"
         next={others[0] ? { slug: others[0].slug, title: others[0].title } : null}
       />
     </div>

@@ -1,13 +1,11 @@
 title: MLS
 published: true
-category: digital-mark
 order: 30
 year: '2025'
 headline: MLS, a mobile app that guided fans through the regular season and the World
   Cup.
 headlineLead: MLS
-tagline: Going to say something right here, yeehaaw. Testing this two liner, brace
-  yourself.
+tagline: A redesign of the MLS app around live matches, with scores, lineups, player stats and highlights always one tap away.
 client: Major League Soccer
 thumbnail: /images/projects/mls/thumbnail.webp
 header:

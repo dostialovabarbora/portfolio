@@ -5,7 +5,7 @@ import { StatementCard } from "@/components/StatementCard";
 import { getHome, getIndexItems } from "@/lib/content";
 
 export default async function Home() {
-  const [items, home] = await Promise.all([getIndexItems("digital-mark"), getHome()]);
+  const [items, home] = await Promise.all([getIndexItems(), getHome()]);
   return (
     <>
       <SiteNav />

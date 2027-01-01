@@ -57,15 +57,6 @@ function BlockView({ block }: { block: Block }) {
         </div>
       );
     }
-    case "video": {
-      const v = block.value;
-      if (!v.src) return null;
-      return (
-        <div className="px-[var(--gutter-case)]">
-          <VideoTile src={v.src} poster={v.poster} background={v.background} />
-        </div>
-      );
-    }
   }
 }
 

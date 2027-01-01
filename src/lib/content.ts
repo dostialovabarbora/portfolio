@@ -18,21 +18,12 @@ export async function getSite() {
   );
 }
 
-export async function getProjects(category?: string) {
+export async function getProjects() {
   const all = await reader.collections.projects.all();
   return all
-    .filter((p) => p.entry.published && (!category || p.entry.category === category))
+    .filter((p) => p.entry.published)
     .sort((a, b) => (a.entry.order ?? 0) - (b.entry.order ?? 0));
 }
-
-export const CATEGORIES = {
-  "digital-mark": "Digital mark",
-  imagination: "Imagination",
-} as const;
-export type Category = keyof typeof CATEGORIES;
-
-
-
 
 export type IndexItem = {
   slug: string;
@@ -46,8 +37,8 @@ export type IndexItem = {
 };
 
 /** Plain, serialisable project data for the client-side index components. */
-export async function getIndexItems(category?: Category): Promise<IndexItem[]> {
-  const projects = await getProjects(category);
+export async function getIndexItems(): Promise<IndexItem[]> {
+  const projects = await getProjects();
   return projects.map(({ slug, entry }) => ({
     slug,
     title: entry.indexTitle || entry.title,

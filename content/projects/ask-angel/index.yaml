@@ -1,20 +1,17 @@
 title: Ask Angel
 published: true
-category: digital-mark
 order: 60
 year: '2025'
 headline: Ask Angel, a mobile app that looks after your health and helps you achieve
   your goals.
 headlineLead: Ask Angel
-tagline: Going to say something right here, yeehaaw. Testing this two liner, brace
-  yourself.
+tagline: Ask Angel turns daily health goals into small, friendly check-ins, with a warm visual language and a cheerful character.
 client: Health & tracking
 thumbnail: /images/projects/ask-angel/thumbnail.webp
 coverVideo: /media/ask-angel/coverVideo.mp4
 header:
   background: '#c86f34'
   textColor: '#ffffff'
-  image: /images/projects/ask-angel/header/image.webp
 blocks:
 - discriminant: image
   value:
