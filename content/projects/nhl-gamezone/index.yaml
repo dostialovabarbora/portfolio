@@ -4,85 +4,89 @@ order: 20
 year: '2026'
 headline: NHL GameZone is an ice hockey gaming platform designed for NHL fans.
 headlineLead: NHL GameZone
-tagline: The NHL Game Zone is an official online hub on NHL.com featuring free-to-play
+tagline: >-
+  The NHL Game Zone is an official online hub on NHL.com featuring free-to-play
   hockey games, contests, and interactive fan experiences
 client: National Hockey League
 indexTitle: NHL – GameZone
 listTitle: NHL
-summary: 'Hockey is precision, speed and thrill. GameZone brings all three to fans
-  off the ice: picks, brackets and games built around every matchup of the season.
-  It''s competitive, quick to play and designed to feel as close to the glass as it
-  gets.'
+summary: >-
+  Hockey is precision, speed and thrill. GameZone brings all three to fans off
+  the ice: picks, brackets and games built around every matchup of the season.
+  It's competitive, quick to play and designed to feel as close to the glass as
+  it gets.
 tags:
-- Web Experience
-- Gaming Platform
-- '2026'
+  - Web Experience
+  - Gaming Platform
+  - '2026'
 thumbnail: /images/projects/nhl-gamezone/thumbnail.webp
+coverVideo: /media/nhl-gamezone/coverVideo.mp4
 header:
   background: '#122955'
   textColor: '#ffffff'
 blocks:
-- discriminant: pair
-  value:
-    left:
-      image: /images/projects/nhl-gamezone/blocks/0/value/left/image.webp
-      video: /media/nhl-gamezone/blocks/0/value/left/video.mp4
+  - discriminant: pair
+    value:
+      left:
+        image: /images/projects/nhl-gamezone/blocks/0/value/left/image.webp
+        video: /media/nhl-gamezone/blocks/0/value/left/video.mp4
+        background: '#c7c7c7'
+      right:
+        image: /images/projects/nhl-gamezone/blocks/0/value/right/image.webp
+        background: '#0c0c0c'
+  - discriminant: image
+    value:
+      image: /images/projects/nhl-gamezone/blocks/1/value/image.webp
+      video: /media/nhl-gamezone/blocks/1/value/video.mp4
+      background: '#b4b4b4'
+      fit: cover
+      rounded: true
+  - discriminant: image
+    value:
+      image: /images/projects/nhl-gamezone/blocks/2/value/image.webp
+      background: '#2a1f45'
+      fit: cover
+      rounded: true
+  - discriminant: image
+    value:
+      image: /images/projects/nhl-gamezone/blocks/3/value/image.webp
+      video: /media/nhl-gamezone/blocks/3/value/video.mp4
       background: '#c7c7c7'
-    right:
-      image: /images/projects/nhl-gamezone/blocks/0/value/right/image.webp
-      background: '#0c0c0c'
-- discriminant: image
-  value:
-    image: /images/projects/nhl-gamezone/blocks/1/value/image.webp
-    video: /media/nhl-gamezone/blocks/1/value/video.mp4
-    background: '#b4b4b4'
-    fit: cover
-    rounded: true
-- discriminant: image
-  value:
-    image: /images/projects/nhl-gamezone/blocks/2/value/image.webp
-    background: '#2a1f45'
-    fit: cover
-    rounded: true
-- discriminant: image
-  value:
-    image: /images/projects/nhl-gamezone/blocks/3/value/image.webp
-    video: /media/nhl-gamezone/blocks/3/value/video.mp4
-    background: '#c7c7c7'
-    fit: cover
-    rounded: true
-- discriminant: pair
-  value:
-    left:
-      image: /images/projects/nhl-gamezone/blocks/4/value/left/image.webp
-      background: '#2c2a28'
-    right:
-      image: /images/projects/nhl-gamezone/blocks/4/value/right/image.webp
-      background: '#f1461c'
-- discriminant: text
-  value:
-    columns:
-    - I knew creativity was part of me long before I had the words for it. Design,
-      art, and curiosity always felt natural — less like a skill I picked up, more
-      like a lens through which I see the world.
-- discriminant: image
-  value:
-    image: /images/projects/nhl-gamezone/blocks/6/value/image.webp
-    background: '#c6dcec'
-    fit: cover
-    rounded: true
-- discriminant: pair
-  value:
-    left:
-      image: /images/projects/nhl-gamezone/blocks/7/value/left/image.webp
-      video: /media/nhl-gamezone/blocks/7/value/left/video.mp4
-      background: '#191b1d'
-    right:
-      image: /images/projects/nhl-gamezone/blocks/7/value/right/image.webp
-      background: '#191b1d'
-- discriminant: image
-  value:
-    image: /images/projects/nhl-gamezone/blocks/8/value/image.webp
-    background: '#c8c8c8'
-    fit: cover
-    rounded: true
+      fit: cover
+      rounded: true
+  - discriminant: pair
+    value:
+      left:
+        image: /images/projects/nhl-gamezone/blocks/4/value/left/image.webp
+        background: '#2c2a28'
+      right:
+        image: /images/projects/nhl-gamezone/blocks/4/value/right/image.webp
+        background: '#f1461c'
+  - discriminant: text
+    value:
+      columns:
+        - >-
+          I knew creativity was part of me long before I had the words for it.
+          Design, art, and curiosity always felt natural — less like a skill I
+          picked up, more like a lens through which I see the world.
+  - discriminant: image
+    value:
+      image: /images/projects/nhl-gamezone/blocks/6/value/image.webp
+      background: '#c6dcec'
+      fit: cover
+      rounded: true
+  - discriminant: pair
+    value:
+      left:
+        image: /images/projects/nhl-gamezone/blocks/7/value/left/image.webp
+        video: /media/nhl-gamezone/blocks/7/value/left/video.mp4
+        background: '#191b1d'
+      right:
+        image: /images/projects/nhl-gamezone/blocks/7/value/right/image.webp
+        background: '#191b1d'
+  - discriminant: image
+    value:
+      image: /images/projects/nhl-gamezone/blocks/8/value/image.webp
+      background: '#c8c8c8'
+      fit: cover
+      rounded: true
