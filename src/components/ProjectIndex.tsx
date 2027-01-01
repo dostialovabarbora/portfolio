@@ -137,7 +137,7 @@ function DetailTitle({ item, focus, i, reduce }: { item: IndexItem; focus: Motio
   return (
     <motion.h3
       style={{ y, opacity }}
-      className="absolute inset-x-0 top-0 pr-8 font-headline text-[clamp(24px,1.85vw,32px)] font-normal uppercase leading-[0.9] will-change-transform"
+      className="absolute left-0 top-0 w-[min(440px,calc(100%-6.66vw))] text-balance font-headline text-[clamp(24px,1.85vw,32px)] font-normal uppercase leading-[0.9] will-change-transform"
     >
       {item.title}
     </motion.h3>
@@ -244,7 +244,7 @@ function Covers({ items }: { items: IndexItem[] }) {
             className="relative block overflow-hidden pt-[clamp(14px,1.39vw,24px)]"
           >
             {/* sizer keeps the link as tall as the longest title */}
-            <span aria-hidden className="invisible block pr-8 font-headline text-[clamp(24px,1.85vw,32px)] uppercase leading-[0.9]">
+            <span aria-hidden className="invisible block w-[min(440px,calc(100%-6.66vw))] text-balance font-headline text-[clamp(24px,1.85vw,32px)] uppercase leading-[0.9]">
               {items.reduce((a, b) => (b.title.length > a.length ? b.title : a), "")}
             </span>
             <span className="absolute inset-x-0 bottom-0 top-[clamp(14px,1.39vw,24px)]" aria-hidden>
@@ -281,7 +281,7 @@ function Covers({ items }: { items: IndexItem[] }) {
               </motion.div>
               {/* Phones: details under each cover */}
               <div className="mt-4 md:hidden">
-                <h3 className="font-headline text-[24px] font-normal uppercase leading-[0.9]">{it.title}</h3>
+                <h3 className="text-balance font-headline text-[24px] font-normal uppercase leading-[0.9]">{it.title}</h3>
                 {it.summary ? <p className="mt-3 font-headline text-[15px] leading-[1.4] tracking-[0.01em] text-black/[0.64]">{it.summary}</p> : null}
                 <Tags items={it.tags} className="mt-4" />
               </div>
