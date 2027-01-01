@@ -1,7 +1,15 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import type { IndexItem } from "@/lib/content";
 import { ToggleLoop, WorkWord } from "./Drawings";
@@ -125,35 +133,116 @@ function CoverMedia({ item, priority }: { item: IndexItem; priority?: boolean })
   );
 }
 
-const swap = { duration: 0.45, ease };
+/*
+ * Scroll-linked details. `focus` is a float: 0 when the first cover sits in the
+ * middle of the screen, 1 for the second, and so on. Each project's text reads
+ * its distance d = index - focus, so it leaves as its cover leaves the centre and
+ * the next one arrives as its cover does (and the reverse when scrolling up).
+ * Outgoing text is gone by d = -0.5, exactly when the incoming text starts: no overlap.
+ */
+const IN_FAR = 0.5;
+const IN_NEAR = 0.14;
+
+function useDistance(focus: MotionValue<number>, i: number) {
+  return useTransform(focus, (f) => i - f);
+}
+
+function DetailTitle({ item, focus, i, reduce }: { item: IndexItem; focus: MotionValue<number>; i: number; reduce: boolean }) {
+  const d = useDistance(focus, i);
+  const y = useTransform(d, [IN_FAR, IN_NEAR, -IN_NEAR, -IN_FAR], reduce ? ["0%", "0%", "0%", "0%"] : ["105%", "0%", "0%", "-105%"]);
+  const opacity = useTransform(d, [IN_FAR, IN_NEAR + 0.08, -IN_NEAR - 0.08, -IN_FAR], [0, 1, 1, 0]);
+  return (
+    <motion.h3
+      style={{ y, opacity }}
+      className="absolute inset-x-0 top-0 pr-8 font-headline text-[clamp(24px,1.85vw,32px)] font-normal uppercase leading-[0.9] will-change-transform"
+    >
+      {item.title}
+    </motion.h3>
+  );
+}
+
+function DetailTag({ text, d, j, reduce }: { text: string; d: MotionValue<number>; j: number; reduce: boolean }) {
+  // Each tag trails the one before it a little, in both directions.
+  const k = j * 0.035;
+  const opacity = useTransform(d, [IN_FAR - k, IN_NEAR - k, -IN_NEAR + k, -IN_FAR + k], [0, 1, 1, 0]);
+  const y = useTransform(d, [IN_FAR - k, IN_NEAR - k, -IN_NEAR + k, -IN_FAR + k], reduce ? [0, 0, 0, 0] : [14, 0, 0, -10]);
+  return (
+    <motion.li
+      style={{ opacity, y }}
+      className="whitespace-nowrap bg-black/[0.08] p-[clamp(8px,0.58vw,10px)] font-display text-[clamp(14px,1.04vw,18px)] leading-none tracking-[-0.02em]"
+    >
+      {text}
+    </motion.li>
+  );
+}
+
+function DetailBody({ item, focus, i, reduce }: { item: IndexItem; focus: MotionValue<number>; i: number; reduce: boolean }) {
+  const d = useDistance(focus, i);
+  const opacity = useTransform(d, [IN_FAR, IN_NEAR, -IN_NEAR, -IN_FAR], [0, 1, 1, 0]);
+  const y = useTransform(d, [IN_FAR, IN_NEAR, -IN_NEAR, -IN_FAR], reduce ? [0, 0, 0, 0] : [18, 0, 0, -12]);
+  const blurPx = useTransform(d, [IN_FAR, IN_NEAR, -IN_NEAR, -IN_FAR], reduce ? [0, 0, 0, 0] : [6, 0, 0, 5]);
+  const filter = useMotionTemplate`blur(${blurPx}px)`;
+  return (
+    <div className="absolute inset-x-0 top-0">
+      {item.summary ? (
+        <motion.p
+          style={{ opacity, y, filter }}
+          className="font-headline text-[clamp(15px,0.98vw,17px)] leading-[1.4] tracking-[0.01em] text-black/[0.64]"
+        >
+          {item.summary}
+        </motion.p>
+      ) : null}
+      {item.tags.length ? (
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {item.tags.map((t, j) => (
+            <DetailTag key={`${t}-${j}`} text={t} d={d} j={j} reduce={reduce} />
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
 
 function Covers({ items }: { items: IndexItem[] }) {
-  const reduce = useReducedMotion();
+  const reduce = !!useReducedMotion();
   const [active, setActive] = useState(0);
   const [coverH, setCoverH] = useState(0);
   const listRef = useRef<HTMLUListElement>(null);
+  const focus = useMotionValue(0);
 
-  // The cover crossing the middle of the screen is the active one.
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
     const els = [...list.querySelectorAll<HTMLElement>("[data-cover]")];
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.cover));
-      },
-      { rootMargin: "-50% 0px -50% 0px" }
-    );
-    els.forEach((el) => io.observe(el));
-    const measure = () => setCoverH(els[0]?.getBoundingClientRect().height ?? 0);
-    measure();
-    const ro = new ResizeObserver(measure);
-    if (els[0]) ro.observe(els[0]);
+    if (!els.length) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const r0 = els[0].getBoundingClientRect();
+      const step = els.length > 1 ? els[1].getBoundingClientRect().top - r0.top : r0.height;
+      const cover = els[0].querySelector<HTMLElement>("[data-cover-media]");
+      const h = cover?.getBoundingClientRect().height ?? r0.height;
+      const f = (window.innerHeight / 2 - (r0.top + h / 2)) / (step || 1);
+      const clamped = Math.min(els.length - 1, Math.max(0, f));
+      focus.set(clamped);
+      setActive(Math.round(clamped));
+      setCoverH(h);
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const ro = new ResizeObserver(schedule);
+    ro.observe(list);
     return () => {
-      io.disconnect();
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
       ro.disconnect();
     };
-  }, [items.length]);
+  }, [items.length, focus]);
 
   const item = items[active] ?? items[0];
   if (!item) return null;
@@ -162,40 +251,29 @@ function Covers({ items }: { items: IndexItem[] }) {
     <div className="md:-mx-[calc(var(--gutter)-clamp(16px,2.31vw,40px))] md:grid md:grid-cols-[1fr_63.25vw]">
       {/* Desktop: the details stay put beside the cover in the middle of the screen */}
       <div className="relative hidden md:block">
-        <div
-          className="sticky"
-          style={{ top: `calc(50svh - ${coverH / 2}px)`, height: coverH || undefined }}
-          aria-live="polite"
-        >
-          <Link href={`/work/${item.slug}`} className="block overflow-hidden pt-[clamp(14px,1.39vw,24px)]">
-            <AnimatePresence mode="popLayout" initial={false}>
-              <motion.h3
-                key={item.slug}
-                className="pr-8 font-headline text-[clamp(24px,1.85vw,32px)] font-normal uppercase leading-[0.9]"
-                initial={reduce ? { opacity: 0 } : { y: "110%" }}
-                animate={{ y: "0%", opacity: 1 }}
-                exit={reduce ? { opacity: 0 } : { y: "-110%" }}
-                transition={swap}
-              >
-                {item.title}
-              </motion.h3>
-            </AnimatePresence>
+        <div className="sticky" style={{ top: `calc(50svh - ${coverH / 2}px)`, height: coverH || undefined }}>
+          <p className="sr-only" aria-live="polite">
+            {item.title}
+          </p>
+          <Link
+            href={`/work/${item.slug}`}
+            aria-label={item.title}
+            className="relative block overflow-hidden pt-[clamp(14px,1.39vw,24px)]"
+          >
+            {/* sizer keeps the link as tall as the longest title */}
+            <span aria-hidden className="invisible block pr-8 font-headline text-[clamp(24px,1.85vw,32px)] uppercase leading-[0.9]">
+              {items.reduce((a, b) => (b.title.length > a.length ? b.title : a), "")}
+            </span>
+            <span className="absolute inset-x-0 bottom-0 top-[clamp(14px,1.39vw,24px)]" aria-hidden>
+              {items.map((it, i) => (
+                <DetailTitle key={it.slug} item={it} focus={focus} i={i} reduce={reduce} />
+              ))}
+            </span>
           </Link>
-          <div className="absolute left-0 top-[36.8%] w-full max-w-[min(440px,calc(100%-32px))]">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={item.slug}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 14, filter: "blur(6px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, filter: "blur(4px)", transition: { duration: 0.18 } }}
-                transition={swap}
-              >
-                {item.summary ? (
-                  <p className="font-headline text-[clamp(15px,0.98vw,17px)] leading-[1.4] tracking-[0.01em] text-black/[0.64]">{item.summary}</p>
-                ) : null}
-                <Tags items={item.tags} className="mt-6" />
-              </motion.div>
-            </AnimatePresence>
+          <div className="absolute left-0 top-[36.8%] w-full max-w-[min(440px,calc(100%-32px))]" aria-hidden>
+            {items.map((it, i) => (
+              <DetailBody key={it.slug} item={it} focus={focus} i={i} reduce={reduce} />
+            ))}
           </div>
         </div>
       </div>
@@ -206,6 +284,7 @@ function Covers({ items }: { items: IndexItem[] }) {
           <li key={it.slug} data-cover={i}>
             <Link href={`/work/${it.slug}`} className="group block">
               <motion.div
+                data-cover-media
                 className="relative overflow-hidden rounded-[8px] bg-sand"
                 style={{ aspectRatio: `1 / ${COVER_RATIO}` }}
                 initial={reduce ? false : { opacity: 0, y: 48 }}
